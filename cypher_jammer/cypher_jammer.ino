@@ -71,7 +71,7 @@ void setup() {
   esp_wifi_stop();
   esp_wifi_deinit();
   initSP();
-}2
+}
 
 void loop() {
   two();
