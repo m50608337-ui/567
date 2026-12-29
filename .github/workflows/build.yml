@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: arduino/setup-arduino-cli@v1
+      - uses: arduino/setup-arduino-cli@v2
       - name: Install ESP32 core and RF24
         run: |
           arduino-cli core update-index
@@ -15,7 +15,7 @@ jobs:
       - name: Compile sketch
         run: |
           arduino-cli compile \
-            --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,PartitionScheme=default \
+            --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=opi,FlashSize=16M,FlashMode=dio,PartitionScheme=app3M_fat9M_16MB,CPUFreq=240,UploadSpeed=921600 \
             --output-dir build \
             cypher_jammer
       - name: Merge binaries
@@ -33,4 +33,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cypher-jammer-s3-merged
-          path: build/merged.bin
+          path: build/merged.binw
