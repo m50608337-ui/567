@@ -33,4 +33,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cypher-jammer-s3-merged
-          path: build/merged.bin2
+          path: build/merged.bin
