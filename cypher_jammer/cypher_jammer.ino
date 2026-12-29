@@ -1,6 +1,5 @@
 #include <SPI.h>
 #include <RF24.h>
-#include "esp_wifi.h"
 
 // ESP32-S3-N16R8
 // FSPI: SCK=12, MISO=13, MOSI=11
@@ -68,11 +67,10 @@ void initSP() {
 void setup() {
   Serial.begin(115200);
   delay(500);
-  esp_wifi_stop();
-  esp_wifi_deinit();
+  Serial.println("Booting...");
   initSP();
 }
 
 void loop() {
-  two();
+  two();   // поменяй на two(); если нужен режим свипа
 }
